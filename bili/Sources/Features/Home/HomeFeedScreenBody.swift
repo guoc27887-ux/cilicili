@@ -180,7 +180,7 @@ struct HomeRecommendationFeedbackNoticeView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .glassEffect(.regular.interactive(), in: Capsule())
+                .compatGlassEffect(interactive: true, in: Capsule())
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(message)
             case .failure(let message):

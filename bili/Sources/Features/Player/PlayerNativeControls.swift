@@ -91,7 +91,7 @@ struct PlayerNativePlaybackControls: View {
                     }
 
                     if showsControlButtonRow {
-                        GlassEffectContainer(spacing: metrics.groupSpacing) {
+                        CompatGlassEffectContainer(spacing: metrics.groupSpacing) {
                             PlayerNativeControlButtonRow(
                                 clock: clock,
                                 metrics: metrics,
@@ -121,7 +121,7 @@ struct PlayerNativePlaybackControls: View {
                 .padding(.bottom, bottomEdgeButtonRowInsets.bottom)
                 .frame(maxWidth: .infinity)
             } else {
-                GlassEffectContainer(spacing: metrics.groupSpacing) {
+                CompatGlassEffectContainer(spacing: metrics.groupSpacing) {
                     VStack(spacing: metrics.stackSpacing) {
                         if layout.showsProgress {
                             PlayerNativeProgressSection(

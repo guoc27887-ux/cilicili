@@ -786,7 +786,7 @@ struct VideoDetailBottomToolbarModifier: ViewModifier {
                             }
                         }
                         if usesVerticalRightRail {
-                            ToolbarSpacer(.flexible, placement: .bottomBar)
+                            CompatFlexibleToolbarSpacer(placement: .bottomBar)
                             ToolbarItem(placement: .bottomBar) {
                                 VideoDetailVerticalToolbarTabButton(
                                     tab: .detail,
@@ -804,26 +804,26 @@ struct VideoDetailBottomToolbarModifier: ViewModifier {
                                 }
                             }
                             if let onOpenDanmakuComposer {
-                                ToolbarSpacer(.fixed, placement: .bottomBar)
+                                CompatFixedToolbarSpacer(placement: .bottomBar)
                                 ToolbarItem(placement: .bottomBar) {
                                     VideoDetailToolbarDanmakuAction(onOpenDanmaku: onOpenDanmakuComposer)
                                 }
-                                .sharedBackgroundVisibility(.automatic)
+                                .compatSharedBackgroundVisibility(.automatic)
                             }
                         } else if let onOpenDanmakuComposer {
-                            ToolbarSpacer(.flexible, placement: .bottomBar)
+                            CompatFlexibleToolbarSpacer(placement: .bottomBar)
                             ToolbarItem(placement: .bottomBar) {
                                 VideoDetailToolbarSegmentedPickerView(
                                     selection: $selection
                                 )
                                     .frame(width: VideoDetailToolbarSegmentedPickerView.toolbarWidth)
                             }
-                            .sharedBackgroundVisibility(.hidden)
-                            ToolbarSpacer(.flexible, placement: .bottomBar)
+                            .compatSharedBackgroundVisibility(.hidden)
+                            CompatFlexibleToolbarSpacer(placement: .bottomBar)
                             ToolbarItem(placement: .bottomBar) {
                                 VideoDetailToolbarDanmakuAction(onOpenDanmaku: onOpenDanmakuComposer)
                             }
-                            .sharedBackgroundVisibility(.automatic)
+                            .compatSharedBackgroundVisibility(.automatic)
                         } else {
                             ToolbarItemGroup(placement: .bottomBar) {
                                 Spacer(minLength: 0)
@@ -833,7 +833,7 @@ struct VideoDetailBottomToolbarModifier: ViewModifier {
                                     .frame(width: VideoDetailToolbarSegmentedPickerView.toolbarWidth)
                                 Spacer(minLength: 0)
                             }
-                            .sharedBackgroundVisibility(.hidden)
+                            .compatSharedBackgroundVisibility(.hidden)
                         }
                     }
                 }

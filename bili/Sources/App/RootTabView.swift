@@ -300,10 +300,21 @@ struct RootTabView: View {
                         }
                     }
                     if displayedRootTabs.contains(.search) {
-                        Tab(value: AppTab.search, role: .search) {
-                            searchRootTabNavigationStack(
-                                detailPath: rootNavigationPathBinding(for: .search)
-                            )
+                        if #available(iOS 26, *) {
+                            Tab(value: AppTab.search, role: .search) {
+                                searchRootTabNavigationStack(
+                                    detailPath: rootNavigationPathBinding(for: .search)
+                                )
+                            }
+                        } else {
+                            // The dedicated search tab role was introduced in
+                            // iOS 26; on iOS 18 the search tab is a regular tab.
+                            Tab(AppTab.search.title, systemImage: AppTab.search.systemImage, value: AppTab.search) {
+                                searchRootTabNavigationStack(
+                                    detailPath: rootNavigationPathBinding(for: .search)
+                                )
+                            }
+                        }
                         }
                     }
                 }
@@ -313,7 +324,7 @@ struct RootTabView: View {
         }
         .toolbarVisibility(visibleRootTabs.count == 1 ? .hidden : .automatic, for: .tabBar)
         .tint(runtimeSettings.currentSnapshot(fallback: dependencies.libraryStore).appTintColor)
-        .tabBarMinimizeBehavior(rootTabBarMinimizeBehavior)
+        .compatTabBarMinimizeBehavior(runtimeSettings.minimizesTabBarOnScroll)
     }
 
     private func rootTabSlot(_ tab: AppTab) -> some View {
@@ -544,8 +555,6 @@ struct RootTabView: View {
         }
     }
 
-    private var rootTabBarMinimizeBehavior: TabBarMinimizeBehavior {
-        return runtimeSettings.minimizesTabBarOnScroll ? .onScrollDown : .never
     }
 
     private func cancelMediaWarmupsIfEnvironmentConstrained() {
