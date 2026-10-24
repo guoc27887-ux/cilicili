@@ -55,6 +55,7 @@ struct HomeTopBar: ToolbarContent {
                 onOpenRootPage: actions.onOpenRootPage
             )
         }
+        .compatSharedBackgroundVisibility(.hidden)
 
         ToolbarItem(placement: .topBarTrailing) {
             HomeTopBarProfileButton(actions: actions)
