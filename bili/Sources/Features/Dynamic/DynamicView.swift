@@ -140,6 +140,7 @@ struct DynamicContentRoot: View {
                     .accessibilityValue(runtimeSettings.dynamicFeedLayoutMode.title)
                     .accessibilityIdentifier("dynamic.layoutMode.toggle")
                 }
+                .compatSharedBackgroundVisibility(.hidden)
             }
             if usesRootNavigationToolbar && visibleFeedKinds.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
