@@ -37,7 +37,7 @@ struct DynamicTopBar: View {
                         .frame(width: DynamicTopBarLayout.controlHeight, height: DynamicTopBarLayout.controlHeight)
                 }
                 .tint(.primary)
-                .glassEffect(.regular.interactive(), in: Circle())
+                .compatGlassEffect(interactive: true, in: Circle())
                 .accessibilityLabel("切换信息流布局")
                 .accessibilityValue(layoutMode.title)
                 .accessibilityIdentifier("dynamic.layoutMode.toggle")

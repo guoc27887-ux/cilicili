@@ -776,7 +776,7 @@ struct VideoDetailBottomToolbarModifier: ViewModifier {
                                 fallbackTitle: collapsedToolbarFallbackTitle
                             )
                         }
-                        .sharedBackgroundVisibility(.hidden)
+                        .compatSharedBackgroundVisibility(.hidden)
                         if let onExpandFromCollapsedToolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button(action: onExpandFromCollapsedToolbar) {

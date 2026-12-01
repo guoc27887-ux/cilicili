@@ -348,10 +348,12 @@ final class VideoDetailSheetOuterScrollView: UIScrollView, UIGestureRecognizerDe
         showsHorizontalScrollIndicator = false
         contentInsetAdjustmentBehavior = .never
         scrollsToTop = false
-        topEdgeEffect.isHidden = true
-        bottomEdgeEffect.isHidden = true
-        leftEdgeEffect.isHidden = true
-        rightEdgeEffect.isHidden = true
+        if #available(iOS 26, *) {
+            topEdgeEffect.isHidden = true
+            bottomEdgeEffect.isHidden = true
+            leftEdgeEffect.isHidden = true
+            rightEdgeEffect.isHidden = true
+        }
         panGestureRecognizer.delegate = self
     }
 
@@ -571,8 +573,35 @@ final class VideoDetailNestedSheetChrome: NSObject, UIScrollViewDelegate {
     private weak var slideView: UIView?
     private weak var innerScrollView: UIScrollView?
     weak var driver: VideoDetailContentSheetDriver?
-    private let topEdgeBinding = VideoDetailTopEdgeEffectBinding()
-    private let bottomEdgeBinding = VideoDetailBottomEdgeEffectBinding()
+    private var topEdgeBindingStorage: AnyObject?
+    private var bottomEdgeBindingStorage: AnyObject?
+
+    /// 边缘效果绑定只在 iOS 26 上存在；用 AnyObject 暂存，避免声明处直接引用
+    /// iOS 26 才有的类型（与 VideoDetailCommentsTableViewHost 同款写法）。
+    @available(iOS 26, *)
+    private var topEdgeBinding: VideoDetailTopEdgeEffectBinding {
+        if let existing = topEdgeBindingStorage as? VideoDetailTopEdgeEffectBinding {
+            return existing
+        }
+        let binding = VideoDetailTopEdgeEffectBinding()
+        topEdgeBindingStorage = binding
+        return binding
+    }
+
+    @available(iOS 26, *)
+    private var bottomEdgeBinding: VideoDetailBottomEdgeEffectBinding {
+        if let existing = bottomEdgeBindingStorage as? VideoDetailBottomEdgeEffectBinding {
+            return existing
+        }
+        let binding = VideoDetailBottomEdgeEffectBinding()
+        bottomEdgeBindingStorage = binding
+        return binding
+    }
+
+    private var isBottomEdgeBoundToVisibleContainer: Bool {
+        guard #available(iOS 26, *) else { return false }
+        return bottomEdgeBinding.isBoundToVisibleContainer
+    }
 
     private(set) var configuration = VideoDetailContentSheetConfiguration()
     private var currentOuterOffset: CGFloat = 0
@@ -609,8 +638,10 @@ final class VideoDetailNestedSheetChrome: NSObject, UIScrollViewDelegate {
         self.innerScrollView = innerScrollView
         // iOS 26/27 上嵌套在内层的 UIScrollView 不会渲染边缘模糊，由始终贴齐视口上下沿的
         // `outerScrollView` 统一拥有顶部 `.hard` 与底部 `.soft` 边缘效果。
-        innerScrollView.topEdgeEffect.isHidden = true
-        innerScrollView.bottomEdgeEffect.isHidden = true
+        if #available(iOS 26, *) {
+            innerScrollView.topEdgeEffect.isHidden = true
+            innerScrollView.bottomEdgeEffect.isHidden = true
+        }
 
         outerScrollView.delegate = self
         outerScrollView.sheetView = sheetView
@@ -659,12 +690,14 @@ final class VideoDetailNestedSheetChrome: NSObject, UIScrollViewDelegate {
         if isActiveTab != isActiveContent {
             setActiveTab(isActiveContent)
         }
-        if stateChanged || (enabled && isActiveContent && !bottomEdgeBinding.isBoundToVisibleContainer) {
+        if stateChanged || (enabled && isActiveContent && !isBottomEdgeBoundToVisibleContainer) {
             refreshBottomEdgeEffectBinding(force: stateChanged)
         }
     }
 
     func refreshBottomEdgeEffectBinding(force: Bool = false) {
+        // Scroll edge effects are iOS 26-only; on iOS 18 there is nothing to bind.
+        guard #available(iOS 26, *) else { return }
         let shouldEnable = bottomEdgeBlurEnabled
         guard outerScrollView.window != nil else {
             if !shouldEnable {
@@ -745,8 +778,10 @@ final class VideoDetailNestedSheetChrome: NSObject, UIScrollViewDelegate {
     }
 
     func detach() {
-        topEdgeBinding.detach()
-        bottomEdgeBinding.detach()
+        if #available(iOS 26, *) {
+            topEdgeBinding.detach()
+            bottomEdgeBinding.detach()
+        }
         cachedNavigationBar = nil
         cachedToolbar = nil
         lastTopEdgeEnabled = false
@@ -815,6 +850,8 @@ final class VideoDetailNestedSheetChrome: NSObject, UIScrollViewDelegate {
     }
 
     func refreshTopEdgeEffectBinding(force: Bool = false) {
+        // Scroll edge effects are iOS 26-only; on iOS 18 there is nothing to bind.
+        guard #available(iOS 26, *) else { return }
         let ratio = configuration.collapsedHeaderRatio(forOuterOffset: currentOuterOffset)
         let shouldEnable = configuration.isCompactStacked
             && configuration.isPausedCoverMode

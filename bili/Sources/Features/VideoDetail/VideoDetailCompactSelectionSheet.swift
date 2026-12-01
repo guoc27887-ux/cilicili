@@ -228,7 +228,7 @@ struct VideoDetailCompactSelectionSheet: View {
         HStack(spacing: 12) {
             closeToolbarButton
                 .frame(width: 36, height: 36)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .compatGlassEffect(interactive: true, in: .circle)
 
             Text(sectionTitle)
                 .font(.subheadline.weight(.semibold))
@@ -238,7 +238,7 @@ struct VideoDetailCompactSelectionSheet: View {
 
             reverseOrderToolbarButton
                 .frame(width: 36, height: 36)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .compatGlassEffect(interactive: true, in: .circle)
         }
         .padding(.horizontal, VideoDetailSplitSheetHeaderMetrics.floatingHeaderHorizontalPadding)
         .padding(.top, VideoDetailSplitSheetHeaderMetrics.floatingHeaderTopPadding)

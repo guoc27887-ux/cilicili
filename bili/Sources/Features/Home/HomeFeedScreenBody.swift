@@ -187,7 +187,7 @@ struct HomeRecommendationFeedbackNoticeView: View {
                 VideoDetailNoticeLabel(message: message, systemImage: "info.circle")
                     .padding(.horizontal, 14)
                     .padding(.vertical, 9)
-                    .glassEffect(.regular, in: Capsule())
+                    .compatGlassEffect(in: Capsule())
                     .allowsHitTesting(false)
             }
         }
@@ -211,7 +211,7 @@ private struct HomeColdStartFreshFeedBanner: View {
             .foregroundStyle(.primary)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
-            .glassEffect(.regular.interactive(), in: Capsule())
+            .compatGlassEffect(interactive: true, in: Capsule())
         }
         .buttonStyle(.plain)
         .padding(.top, 10)

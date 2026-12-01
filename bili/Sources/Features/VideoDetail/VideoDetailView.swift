@@ -84,8 +84,8 @@ struct VideoDetailView: View {
                 : .hidden,
             for: .navigationBar
         )
-        .scrollEdgeEffectStyle(
-            isPausedCollapsedToolbarVisible && !hidesSystemChrome ? .hard : nil,
+        .compatScrollEdgeEffectStyleHard(
+            isEnabled: isPausedCollapsedToolbarVisible && !hidesSystemChrome,
             for: .top
         )
         .navigationHistoryTitle(seedVideo.title)

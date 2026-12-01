@@ -107,9 +107,14 @@ extension View {
     /// uniform across sheets and full-screen pages.
     @ViewBuilder
     func softTopScrollEdgeContainer() -> some View {
-        scrollEdgeEffectStyle(.soft, for: .top)
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .environment(\.prefersSoftTopScrollEdgeEffect, true)
+        if #available(iOS 26, *) {
+            scrollEdgeEffectStyle(.soft, for: .top)
+                .toolbarBackground(.hidden, for: .navigationBar)
+                .environment(\.prefersSoftTopScrollEdgeEffect, true)
+        } else {
+            toolbarBackground(.hidden, for: .navigationBar)
+                .environment(\.prefersSoftTopScrollEdgeEffect, true)
+        }
     }
 
     func nativeBottomScrollEdgeBlur(isEnabled: Bool = true) -> some View {

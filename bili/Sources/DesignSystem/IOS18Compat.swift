@@ -271,3 +271,50 @@ extension View {
         }
     }
 }
+
+// MARK: - Glass button style
+
+extension View {
+    /// Equivalent of `buttonStyle(.glass)` on iOS 26, falling back to
+    /// `.bordered` on iOS 18.
+    @ViewBuilder
+    func compatGlassButtonStyle() -> some View {
+        if #available(iOS 26, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered)
+        }
+    }
+}
+
+// MARK: - Hard scroll edge effect
+
+extension View {
+    /// Equivalent of `scrollEdgeEffectStyle(.hard, for:)` on iOS 26 while
+    /// `isEnabled` is true (no effect when it is false). Scroll edge effects
+    /// do not exist before iOS 26, so this is a no-op on iOS 18.
+    @ViewBuilder
+    func compatScrollEdgeEffectStyleHard(isEnabled: Bool, for edges: Edge.Set) -> some View {
+        if #available(iOS 26, *) {
+            scrollEdgeEffectStyle(isEnabled ? .hard : nil, for: edges)
+        } else {
+            self
+        }
+    }
+}
+
+// MARK: - Tab view search activation
+
+extension View {
+    /// Equivalent of `tabViewSearchActivation(.searchTabSelection)` on
+    /// iOS 26. Search-tab activation does not exist before iOS 26, so this
+    /// is a no-op on iOS 18.
+    @ViewBuilder
+    func compatTabViewSearchActivation() -> some View {
+        if #available(iOS 26, *) {
+            tabViewSearchActivation(.searchTabSelection)
+        } else {
+            self
+        }
+    }
+}

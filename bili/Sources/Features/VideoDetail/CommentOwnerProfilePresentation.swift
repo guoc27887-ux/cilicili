@@ -29,7 +29,7 @@ struct CommentOwnerProfileNavigationContainer<Content: View>: View {
                     .safeAreaInset(edge: .top, spacing: 0) {
                         inlineSplitHeader
                     }
-                    .scrollEdgeEffectStyle(.soft, for: .top)
+                    .compatScrollEdgeEffectStyleSoft(for: .top)
                     .background(.clear)
             } else {
                 NavigationStack {
@@ -95,7 +95,7 @@ struct CommentOwnerProfileNavigationContainer<Content: View>: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .compatGlassEffect(interactive: true, in: .circle)
             .accessibilityLabel("返回")
 
             Spacer()
@@ -108,7 +108,7 @@ struct CommentOwnerProfileNavigationContainer<Content: View>: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .compatGlassEffect(interactive: true, in: .circle)
             .accessibilityLabel("刷新评论")
         }
         .padding(.horizontal, VideoDetailSplitSheetHeaderMetrics.floatingHeaderHorizontalPadding)
@@ -158,7 +158,7 @@ struct CommentThreadNavigationContainer<Destination: Hashable, RootContent: View
                 .safeAreaInset(edge: .top, spacing: 0) {
                     inlineSplitHeader
                 }
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .compatScrollEdgeEffectStyleSoft(for: .top)
                 .background(.clear)
             } else {
                 NavigationStack(path: $path) {
@@ -236,7 +236,7 @@ struct CommentThreadNavigationContainer<Destination: Hashable, RootContent: View
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .compatGlassEffect(interactive: true, in: .circle)
             .accessibilityLabel("返回")
 
             Spacer()
@@ -249,7 +249,7 @@ struct CommentThreadNavigationContainer<Destination: Hashable, RootContent: View
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .compatGlassEffect(interactive: true, in: .circle)
             .accessibilityLabel(path.isEmpty ? "刷新评论" : "刷新对话")
         }
         .padding(.horizontal, VideoDetailSplitSheetHeaderMetrics.floatingHeaderHorizontalPadding)

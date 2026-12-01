@@ -83,7 +83,7 @@ struct VideoDetailSplitColumnBottomToolbar: View {
     let onOpenDanmakuComposer: (() -> Void)?
 
     var body: some View {
-        GlassEffectContainer(spacing: 12) {
+        CompatGlassEffectContainer(spacing: 12) {
             HStack(spacing: 12) {
                 if let navigationHistory {
                     VideoDetailHistoryBackMenu(
@@ -91,7 +91,7 @@ struct VideoDetailSplitColumnBottomToolbar: View {
                         onBack: onNavigateBack,
                         circularControlSize: 44
                     )
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .compatGlassEffect(interactive: true, in: .circle)
                 } else {
                     Button(action: onNavigateBack) {
                         Image(systemName: "chevron.backward")
@@ -104,7 +104,7 @@ struct VideoDetailSplitColumnBottomToolbar: View {
                     .tint(.primary)
                     .accessibilityLabel("返回")
                     .accessibilityIdentifier("video.detail.history-back")
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .compatGlassEffect(interactive: true, in: .circle)
                 }
 
                 Spacer(minLength: 8)
@@ -125,7 +125,7 @@ struct VideoDetailSplitColumnBottomToolbar: View {
                     .tint(.primary)
                     .accessibilityLabel("发弹幕")
                     .accessibilityIdentifier("video.detail.toolbar-danmaku")
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .compatGlassEffect(interactive: true, in: .circle)
                 } else {
                     Color.clear
                         .frame(width: 44, height: 44)
@@ -179,7 +179,7 @@ private struct VideoDetailSplitColumnSegmentedControl: View {
         }
         .padding(4)
         .frame(width: VideoDetailToolbarSegmentedPickerView.toolbarWidth, height: 44)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .compatGlassEffect(interactive: true, in: .capsule)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("video.detail.toolbar-picker")
     }

@@ -5996,3 +5996,11 @@
 - 构建：推送 `99078f1` 后触发 Build unsigned IPA run 44903711311，成功（约 9 分钟，runner 正常分配，非容量失败）。
 - 未签名 IPA 已核对包内 Info.plist：bundle id `cc.bili`、版本 1.1.7、build 230、MinimumOSVersion 18.0，无 `_CodeSignature` 与 embedded.mobileprovision；大小 25491383 字节，SHA-256 `4af9c87c48a74d19c70c7ea796c6269536088d6d0bd57399d82e17beded5aa4b`，存于目标 files 目录 `cilicili-ios18-1.1.7-unsigned.ipa`。
 - 待验证：真机安装与 iOS 18 上文章阅读器底部栏间距回退、顶部无滚动边缘效果的实际观感，待用户设备验收。
+
+## 2026-12-01 iOS 18 兼容：变基到上游 2.0.0（build 234）与 round 9 守卫
+
+- 背景：上游 main 到 `0a7c408`（v2.0.0，build 234，HIG 界面大改 + 播放器/CDN 重构）。经用户 2026-12-01 亲口确认，在干净克隆的本地分支 `rebase-v2.0.0-20261201` 上把 ios18-compat 的 17 笔提交手动解决冲突变基到 2.0.0。**仅本地完成：未推送、未触发构建、未打 tag**，等用户下一步确认。
+- 变基冲突处理要点：部署目标保持 18.0、MARKETING_VERSION 取上游 2.0；RootTabView 保留上游静态 Tab 声明，仅搜索 Tab 的 `.search` role 包 `#available(iOS 26, *)`，iOS 18 用普通 Tab；`TopScrollEdgeEffect.nativeStyledContent` 在 `#available` 内保留上游软/自动边缘策略，iOS 18 走 compat 垫片；视频详情底部工具栏保留上游新结构（历史回退/竖排轨/弹幕入口），垫片换 CompatFlexible/FixedToolbarSpacer 与 compatSharedBackgroundVisibility；round 2/6 对已被上游删除的标题工具栏项的垫片替换无落点，随上游删除丢弃；round 7 玻璃容器守卫与上游新增的 `makeNativeControlsGlassGroup(onOpenDanmakuComposer:)` 签名合并。
+- round 9（本提交）：全仓扫描 v2.0.0 新引入的无守卫 iOS 26 API 并逐处守卫——CommentOwnerProfilePresentation、VideoDetailToolbarSegmentedPicker、VideoDetailCompactSelectionSheet、DynamicTopBar、HomeFeedScreenBody 的 `.glassEffect`/`GlassEffectContainer`/`scrollEdgeEffectStyle` 换 compat 垫片；RichCommentComposer 的 `.buttonStyle(.glass)` 换新增垫片 compatGlassButtonStyle；VideoDetailView 的 `.hard` 边缘效果换新增垫片 compatScrollEdgeEffectStyleHard；RootTabView 的 `tabViewSearchActivation` 换新增垫片 compatTabViewSearchActivation；LiquidGlassTabBar 的 `softTopScrollEdgeContainer` 包 `#available`；VideoDetailSplitColumnSheetHost 的 `UIGlassEffect` 在 init 内回退 UIBlurEffect；VideoDetailTopEdgeEffectBinding 补 `@available(iOS 26, *)` 标注，VideoDetailShellContentView 中两个边缘绑定改 AnyObject 暂存 + `@available` 访问器（与 VideoDetailCommentsTableViewHost 同款），两个 refresh 函数首行 `guard #available(iOS 26, *)`，外层/内层滚动视图的 edgeEffect 隐藏设置包 `#available`。
+- 静态核验：全仓复扫后，iOS 26 专属符号的其余命中均在 `#available(iOS 26, *)` 守卫、`@available(iOS 26, *)` 类型或注释内；46 个与上游有差异的 Swift 文件括号平衡与上游逐一一致（RootTabView 曾多出一个孤儿 `}`，已在本轮删除）。本机为 Linux 无 Xcode，未做编译验证。
+- 待办：用户确认后才推送 ios18-compat 并触发 Build unsigned IPA；构建结果与真机（iOS 18）验收待后续记录。

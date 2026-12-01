@@ -91,6 +91,8 @@ final class VideoDetailBottomEdgeEffectBinding {
 
 /// 暂停收起态将活跃内容滚动容器的 `.top` 边缘绑定到系统 `UINavigationBar`，
 /// 启用 iOS 26/27 系统原生 `.hard` 边缘效果（硬截断磨砂 + 分割线）。
+/// The scroll edge effect APIs exist only on iOS 26 (see the bottom binding).
+@available(iOS 26, *)
 @MainActor
 final class VideoDetailTopEdgeEffectBinding {
     private var interaction: UIScrollEdgeElementContainerInteraction?

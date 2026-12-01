@@ -315,10 +315,9 @@ struct RootTabView: View {
                                 )
                             }
                         }
-                        }
                     }
                 }
-                .tabViewSearchActivation(.searchTabSelection)
+                .compatTabViewSearchActivation()
                 .tabViewStyle(.tabBarOnly)
             }
         }

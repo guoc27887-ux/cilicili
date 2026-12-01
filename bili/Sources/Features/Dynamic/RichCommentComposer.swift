@@ -1456,7 +1456,7 @@ struct RichCommentComposerView: View {
                         Image(systemName: "photo")
                             .frame(width: ControlLayout.size, height: ControlLayout.size)
                     }
-                    .buttonStyle(.glass)
+                    .compatGlassButtonStyle()
                     .buttonBorderShape(.circle)
                     .controlSize(.small)
                     .disabled(draft.images.count >= Limits.maximumImageCount || isSubmitting)
@@ -1487,7 +1487,7 @@ struct RichCommentComposerView: View {
                         Image(systemName: "clock")
                             .frame(width: ControlLayout.size, height: ControlLayout.size)
                     }
-                    .buttonStyle(.glass)
+                    .compatGlassButtonStyle()
                     .buttonBorderShape(.circle)
                     .controlSize(.small)
                     .disabled(isSubmitting)
@@ -1502,7 +1502,7 @@ struct RichCommentComposerView: View {
                         Image(systemName: "camera.viewfinder")
                             .frame(width: ControlLayout.size, height: ControlLayout.size)
                     }
-                    .buttonStyle(.glass)
+                    .compatGlassButtonStyle()
                     .buttonBorderShape(.circle)
                     .controlSize(.small)
                     .disabled(draft.images.count >= Limits.maximumImageCount || isSubmitting)
@@ -1522,7 +1522,7 @@ struct RichCommentComposerView: View {
                     .foregroundStyle(draft.syncToDynamic ? appTintColor : .primary)
                     .frame(width: ControlLayout.size, height: ControlLayout.size)
                 }
-                .buttonStyle(.glass)
+                .compatGlassButtonStyle()
                 .buttonBorderShape(.circle)
                 .controlSize(.small)
                 .disabled(isSubmitting)

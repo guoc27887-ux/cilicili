@@ -587,9 +587,14 @@ private final class SplitLiquidGlassSheetPresenter: NSObject, UIGestureRecognize
         self.onDismissRequest = onDismissRequest
         self.hostingController = UIHostingController(rootView: rootView)
 
-        let glassEffect = UIGlassEffect(style: .regular)
-        glassEffect.isInteractive = false
-        self.glassView = UIVisualEffectView(effect: glassEffect)
+        // UIGlassEffect 是 iOS 26 才有的接口；iOS 18 上回退到普通毛玻璃。
+        if #available(iOS 26, *) {
+            let glassEffect = UIGlassEffect(style: .regular)
+            glassEffect.isInteractive = false
+            self.glassView = UIVisualEffectView(effect: glassEffect)
+        } else {
+            self.glassView = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterial))
+        }
         super.init()
         configureViews()
     }
